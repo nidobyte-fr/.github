@@ -51,6 +51,11 @@ Fichiers obligatoires :
 
 `main` rend public une version stable ; `dev` sert au développement et aux tests. Tous les dépôts ont ces deux branches, sauf `.github` : ses changements vont directement sur `main`, par pull request.
 
+Ces branches sont protégées par des règles GitHub actives (**Settings > Rules > Rulesets**), sur chaque dépôt :
+
+- `main` et `dev` : suppression et réécriture de l'historique (« force push ») interdites.
+- `main` : modification par pull request seulement, sans approbation obligatoire tant qu'il n'y a qu'un mainteneur.
+
 Dans le dépôt de l'app, un nouveau numéro de version sur `dev` déclenche la publication, après tous les essais : image sur GHCR, étiquette et version GitHub en préversion. La fiche n'est mise à jour qu'ensuite ; un contrôle refuse une fiche dont l'image n'existe pas.
 
 | | `dev` | `main` |
@@ -188,6 +193,7 @@ L'add-on et Docker utilisent la même image. L'app est dans Home Assistant si `S
 
 - [ ] Nom et identifiant validés par le mainteneur
 - [ ] Dépôt de l'app créé, fichiers du §2, version `0.1.0`
+- [ ] Branches protégées (§4) et signalement privé des failles activé (§8)
 - [ ] Fiche dans `hassio-addons`, `stage: experimental`, ligne dans `dev-only.txt`
 - [ ] Trois installations essayées : add-on (ingress, puis port et mot de passe), Docker, serveur
 - [ ] Port d'hôte réservé dans la table du §7

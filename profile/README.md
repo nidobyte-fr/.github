@@ -10,7 +10,7 @@ Des applications libres à héberger chez soi : vos données restent sur votre m
 |---|---|---|
 | [**OCPP Server**](https://github.com/nidobyte-fr/hassio-addons/tree/main/OCPP-Server) | Piloter une borne de recharge et suivre les coûts par véhicule | Home Assistant, Docker |
 | [**MCP Gateway**](https://github.com/nidobyte-fr/hassio-addons/tree/main/MCP-Gateway) | Donner à un assistant IA un accès unique et protégé à vos services | Home Assistant, Docker |
-| [**NidoReplay**](https://github.com/nidobyte-fr/nidoreplay/tree/dev) · bêta | Voir et télécharger les replays de France TV et d'Arte, suivre le programme TV | Home Assistant, Docker, serveur |
+| [**NidoReplay**](https://github.com/nidobyte-fr/nidoreplay) · bêta | Voir et télécharger les replays de France TV et d'Arte, suivre le programme TV | Home Assistant, Docker, serveur |
 | [**NidoJob**](https://github.com/nidobyte-fr/hassio-addons/tree/main/NidoJob) · bêta | Surveiller les offres d'emploi selon vos recherches | Home Assistant, Docker |
 | [**Brightspace Agenda**](https://github.com/nidobyte-fr/Brightspace_agenda) | Réunir devoirs et sessions Brightspace, avec des rappels | [En ligne](https://brightspace-agenda.nidobyte.fr), Home Assistant, serveur web, Android |
 

@@ -45,6 +45,7 @@ Fichiers obligatoires :
 - Le numéro monte quand la version est prête à publier. Une version publiée n'est jamais modifiée : on en publie une nouvelle.
 - Les changements sont regroupés : pas une version par demande. Le mainteneur décide quand publier ; d'ici là, ils s'accumulent sur la branche de travail, sans changer le numéro.
 - Une correction, une retouche ou un petit ajout monte le `CORRECTIF`. Le `MINEUR` est réservé aux ajouts importants, qui changent l'usage de l'app.
+- Passer au `MINEUR` ou au `MAJEUR` suivant demande un accord du mainteneur sur le numéro lui-même, posé comme une question à part. Sans cet accord, la version monte le `CORRECTIF`.
 - Chaque version a son entrée dans `CHANGELOG.md`, écrite pour l'utilisateur. Un changement incompatible est annoncé en premier, avec la marche à suivre.
 
 ## 4. Branches et publication

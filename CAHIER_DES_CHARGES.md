@@ -206,7 +206,7 @@ L'add-on et Docker utilisent la même image. L'app est dans Home Assistant si `S
 - README et notes courts, sans information périmée. Licence MIT ; projets repris cités avec leur licence.
 - Dépendances à version fixée, images de base comprises, suivies par Dependabot : une pull request groupée par mois vers `dev`. Ses alertes et ses correctifs de sécurité sont actifs sur chaque dépôt (**Settings > Advanced Security**) ; ces correctifs arrivent à part, sur la branche par défaut.
 - Une image repose sur un système encore suivi par son éditeur.
-- Avant toute poussée : syntaxe et tests complets. Avant toute publication, GitHub installe et démarre les trois formes ; celle du serveur est essayée sous Linux, macOS et Windows.
+- Avant toute poussée : syntaxe et tests complets. Avant toute publication, GitHub installe et démarre les trois formes ; celle du serveur est essayée sous Linux et Windows. Elle l'est aussi sous macOS, sans que la publication attende le résultat : les machines macOS de GitHub manquent souvent. Un échec sous macOS est corrigé dans la version suivante.
 - Journaux sur la sortie standard, niveau réglable (`log_level`), version affichée au démarrage.
 - `HEALTHCHECK` dans l'image.
 

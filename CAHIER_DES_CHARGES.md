@@ -186,7 +186,7 @@ L'add-on et Docker utilisent la même image. L'app est dans Home Assistant si `S
 - `DOCS.md` commence par **Installer** (les trois façons), **Mettre à jour** et **Sauvegarder**.
 - README et notes courts, sans information périmée. Licence MIT ; projets repris cités avec leur licence.
 - Dépendances à version fixée, suivies par Dependabot.
-- Avant toute poussée : syntaxe et tests complets. Avant toute publication, GitHub installe et démarre les trois formes ; celle du serveur est essayée sous Linux, macOS et Windows.
+- Avant toute poussée : syntaxe et tests complets. Avant toute publication, GitHub installe et démarre les trois formes ; celle du serveur est essayée sous Linux et Windows. Elle l'est aussi sous macOS, sans que la publication attende le résultat : les machines macOS de GitHub manquent souvent. Un échec sous macOS est corrigé dans la version suivante.
 - Journaux sur la sortie standard, niveau réglable (`log_level`), version affichée au démarrage.
 - `HEALTHCHECK` dans l'image.
 

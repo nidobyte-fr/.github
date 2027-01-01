@@ -23,4 +23,4 @@ Merci d'indiquer :
 
 ## Versions prises en charge
 
-Seule la dernière version publiée reçoit des correctifs de sécurité.
+La dernière version stable et la bêta en cours reçoivent les correctifs de sécurité. Une app sans version stable les reçoit sur sa dernière bêta.

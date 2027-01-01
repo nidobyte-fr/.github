@@ -49,6 +49,11 @@ Fichiers obligatoires :
 - Les changements sont regroupés : pas une version par demande. Le mainteneur décide quand publier ; d'ici là, ils s'accumulent sur la branche de travail, sans changer le numéro.
 - Une correction, une retouche ou un petit ajout monte le `CORRECTIF`. Le `MINEUR` est réservé aux ajouts importants, qui changent l'usage de l'app, et, sous `1.0.0`, aux changements incompatibles. Le `MAJEUR` passe à `1.0.0`, puis marque un changement incompatible.
 - Passer au `MINEUR` ou au `MAJEUR` suivant demande un accord du mainteneur sur le numéro lui-même, posé comme une question à part. Sans cet accord, la version monte le `CORRECTIF`.
+- Les dépendances, images de base comprises, montent sur toutes les versions publiques, stable comme bêta, et sur `dev` :
+  - **Faille de gravité élevée ou critique qui touche l'app livrée** : correctif publié tout de suite, partout.
+  - **Tout le reste**, failles faibles ou moyennes comprises : une montée groupée par mois.
+  - Chaque version concernée prend le numéro suivant : le `CORRECTIF`, ou le `-beta.N` d'une bêta en cours. Pas de numéro de construction.
+  - Un outil de fabrication ou de test ne change pas le numéro.
 - Chaque version a son entrée dans `CHANGELOG.md`, écrite pour l'utilisateur. Un changement incompatible est annoncé en premier, avec la marche à suivre.
 
 ## 4. Branches et publication
@@ -65,10 +70,10 @@ Dans le dépôt de l'app, un nouveau numéro de version sur `dev` déclenche la 
 | | `dev` | `main` |
 |---|---|---|
 | Rôle | développement et tests | versions publiques, stables ou bêta |
-| Accès | poussée après accord | pull request, jamais en avance sur `dev`, sauf correction urgente (voir plus bas) |
+| Accès | poussée après accord | pull request, jamais en avance sur `dev`, sauf correction ou montée de dépendances (voir plus bas) |
 | Version GitHub | préversion | la même, sans la mention « préversion », sauf pour un numéro en `-beta.N` |
 | Nom du catalogue (`repository.json`) | « Nidobyte (dev) » | « Nidobyte », vérifié par le garde-fou |
-| Image GHCR | `<version>` | aucune nouvelle construction, sauf correction urgente |
+| Image GHCR | `<version>` | aucune nouvelle construction, sauf un numéro propre à `main` |
 | Docker Hub | rien | `<version>` et `latest` ou `beta` (§5) |
 
 - Une app passe par trois états :
@@ -79,7 +84,11 @@ Dans le dépôt de l'app, un nouveau numéro de version sur `dev` déclenche la 
   - Elle se crée à la première bêta qui suit une stable, et reste ensuite. Sans bêta en cours, elle propose la même version que la stable.
   - Elle n'existe que sur `main` : sur `dev`, la fiche de l'app porte déjà cette version.
   - Ce sont deux installations séparées. Avant sa première fiche bêta, une app sait exporter et importer toutes ses données, et la documentation décrit le passage dans les deux sens. On ne revient à la stable que lorsqu'elle a rattrapé la bêta.
-- **Correction urgente d'une stable pendant une bêta** : elle part de `main`, est publiée depuis `main` avec le `CORRECTIF` suivant, puis est reportée sur `dev` et dans la bêta suivante.
+- **Correction ou montée de dépendances quand `dev` contient des nouveautés non validées** :
+  - Elle est essayée sur `dev`, puis une pull request à part, partie de `main`, ne reprend que ce changement. Jamais de report automatique.
+  - Elle est publiée depuis `main`, avec le `CORRECTIF` suivant. Sous `1.0.0`, `dev` et `main` partagent la même suite : elle prend le premier numéro encore libre, et `dev` continue au-dessus.
+  - Une faille urgente suit le même chemin sans attendre, dans l'ordre le plus rapide.
+  - Si `dev` ne contient rien d'autre, sa version passe sur `main` comme d'habitude.
 - Sur `dev`, chaque app se reconnaît :
   - dans la fiche, `name` et `panel_title` finissent par « (dev) », et `environment` contient `NIDOBYTE_BRANCH: "dev"` ;
   - dans sa page, un repère « DEV » près du nom et dans À propos, affiché si `NIDOBYTE_BRANCH` vaut `dev`. L'image est la même sur les deux branches.
@@ -195,7 +204,8 @@ L'add-on et Docker utilisent la même image. L'app est dans Home Assistant si `S
 - Aucune référence à une installation personnelle, à une personne ou à une conversation.
 - `DOCS.md` commence par **Installer** (les trois façons), **Mettre à jour** et **Sauvegarder**.
 - README et notes courts, sans information périmée. Licence MIT ; projets repris cités avec leur licence.
-- Dépendances à version fixée, suivies par Dependabot.
+- Dépendances à version fixée, images de base comprises, suivies par Dependabot : une pull request groupée par mois vers `dev`. Ses alertes et ses correctifs de sécurité sont actifs sur chaque dépôt (**Settings > Advanced Security**) ; ces correctifs arrivent à part, sur la branche par défaut.
+- Une image repose sur un système encore suivi par son éditeur.
 - Avant toute poussée : syntaxe et tests complets. Avant toute publication, GitHub installe et démarre les trois formes ; celle du serveur est essayée sous Linux, macOS et Windows.
 - Journaux sur la sortie standard, niveau réglable (`log_level`), version affichée au démarrage.
 - `HEALTHCHECK` dans l'image.

@@ -40,17 +40,25 @@ Fichiers obligatoires :
 
 ## 3. Versions
 
-- `MAJEUR.MINEUR.CORRECTIF`. Une nouvelle app démarre en `0.1.0` ; `1.0.0` seulement après un usage réel.
+- `MAJEUR.MINEUR.CORRECTIF`. Une nouvelle app démarre en `0.1.0`.
+- **Le numéro dit l'état.** Une version est bêta si elle est sous `1.0.0` ou finit par `-beta.N` ; sinon, elle est stable. Sous `1.0.0`, pas de suffixe. Exemple : `0.9.4`, `1.0.0`, `1.1.0-beta.1`, `1.1.0-beta.2`, `1.1.0`.
+- `1.0.0` demande un usage réel, aucun défaut grave connu et une semaine sans incident.
+- Un numéro publié ne baisse jamais et ne ressert jamais, même si sa version a été supprimée.
 - La version de référence est celle du code de l'app. Un test échoue si une copie du même dépôt diffère (changelog, cache PWA, Compose). La fiche reprend une version déjà publiée.
 - Le numéro monte quand la version est prête à publier. Une version publiée n'est jamais modifiée : on en publie une nouvelle.
 - Les changements sont regroupés : pas une version par demande. Le mainteneur décide quand publier ; d'ici là, ils s'accumulent sur la branche de travail, sans changer le numéro.
-- Une correction, une retouche ou un petit ajout monte le `CORRECTIF`. Le `MINEUR` est réservé aux ajouts importants, qui changent l'usage de l'app.
+- Une correction, une retouche ou un petit ajout monte le `CORRECTIF`. Le `MINEUR` est réservé aux ajouts importants, qui changent l'usage de l'app, et, sous `1.0.0`, aux changements incompatibles. Le `MAJEUR` passe à `1.0.0`, puis marque un changement incompatible.
 - Passer au `MINEUR` ou au `MAJEUR` suivant demande un accord du mainteneur sur le numéro lui-même, posé comme une question à part. Sans cet accord, la version monte le `CORRECTIF`.
+- Les dépendances, images de base comprises, montent sur toutes les versions publiques, stable comme bêta, et sur `dev` :
+  - **Faille de gravité élevée ou critique qui touche l'app livrée** : correctif publié tout de suite, partout.
+  - **Tout le reste**, failles faibles ou moyennes comprises : une montée groupée par mois.
+  - Chaque version concernée prend le numéro suivant : le `CORRECTIF`, ou le `-beta.N` d'une bêta en cours. Pas de numéro de construction.
+  - Un outil de fabrication ou de test ne change pas le numéro.
 - Chaque version a son entrée dans `CHANGELOG.md`, écrite pour l'utilisateur. Un changement incompatible est annoncé en premier, avec la marche à suivre.
 
 ## 4. Branches et publication
 
-`main` rend public une version stable ; `dev` sert au développement et aux tests. Tous les dépôts ont ces deux branches, sauf `.github` : ses changements vont directement sur `main`, par pull request.
+`main` rend publiques les versions stables et bêta ; `dev` sert au développement et aux tests. Tous les dépôts ont ces deux branches, sauf `.github` et `mcp-bundles` : leurs changements vont directement sur `main`, par pull request.
 
 Ces branches sont protégées par des règles GitHub actives (**Settings > Rules > Rulesets**), sur chaque dépôt :
 
@@ -62,16 +70,25 @@ Dans le dépôt de l'app, un nouveau numéro de version sur `dev` déclenche la 
 | | `dev` | `main` |
 |---|---|---|
 | Rôle | développement et tests | versions publiques, stables ou bêta |
-| Accès | poussée après accord | pull request, jamais en avance sur `dev` |
-| Version GitHub | préversion | la même, sans la mention « préversion » |
+| Accès | poussée après accord | pull request, jamais en avance sur `dev`, sauf correction ou montée de dépendances (voir plus bas) |
+| Version GitHub | préversion | la même, sans la mention « préversion », sauf pour un numéro en `-beta.N` |
 | Nom du catalogue (`repository.json`) | « Nidobyte (dev) » | « Nidobyte », vérifié par le garde-fou |
-| Image GHCR | `<version>` | aucune nouvelle construction |
-| Docker Hub | rien | `<version>` et `latest` |
+| Image GHCR | `<version>` | aucune nouvelle construction, sauf un numéro propre à `main` |
+| Docker Hub | rien | `<version>` et `latest` ou `beta` (§5) |
 
 - Une app passe par trois états :
   - **Expérimentale** : seulement sur `dev`. `stage: experimental` et une ligne dans `.github/dev-only.txt`, qui bloque son arrivée sur `main`.
-  - **Bêta** : sur `main` après un usage réel et l'accord du mainteneur, qui retire sa ligne de `dev-only.txt`. Elle garde `stage: experimental`, seul libellé que Home Assistant propose, et la mention « Bêta » dans le README. L'image vient de GHCR.
-  - **Stable** : `stage: experimental` retiré, puis Portainer, Docker Hub et le site.
+  - **Bêta** : sur `main` après un usage réel et l'accord du mainteneur, qui retire sa ligne de `dev-only.txt`. `name` et `panel_title` finissent par « (bêta) », `stage: experimental` reste, seul libellé que Home Assistant propose, et le README porte la mention « Bêta ».
+  - **Stable** : à partir de `1.0.0`. « (bêta) » et `stage: experimental` sont retirés ; pour les personnes déjà installées, c'est une simple mise à jour.
+- **Une bêta plus récente que la stable** a sa propre fiche sur `main`, à côté de la première : dossier `<Dossier>-Beta`, identifiant `<identifiant>_beta`, même image, « (bêta) » dans `name` et `panel_title`, `stage: experimental`.
+  - Elle se crée à la première bêta qui suit une stable, et reste ensuite. Sans bêta en cours, elle propose la même version que la stable.
+  - Elle n'existe que sur `main` : sur `dev`, la fiche de l'app porte déjà cette version.
+  - Ce sont deux installations séparées. Avant sa première fiche bêta, une app sait exporter et importer toutes ses données, et la documentation décrit le passage dans les deux sens. On ne revient à la stable que lorsqu'elle a rattrapé la bêta.
+- **Correction ou montée de dépendances quand `dev` contient des nouveautés non validées** :
+  - Elle est essayée sur `dev`, puis une pull request à part, partie de `main`, ne reprend que ce changement. Jamais de report automatique.
+  - Elle est publiée depuis `main`, avec le `CORRECTIF` suivant. Sous `1.0.0`, `dev` et `main` partagent la même suite : elle prend le premier numéro encore libre, et `dev` continue au-dessus.
+  - Une faille urgente suit le même chemin sans attendre, dans l'ordre le plus rapide.
+  - Si `dev` ne contient rien d'autre, sa version passe sur `main` comme d'habitude.
 - Sur `dev`, chaque app se reconnaît :
   - dans la fiche, `name` et `panel_title` finissent par « (dev) », et `environment` contient `NIDOBYTE_BRANCH: "dev"` ;
   - dans sa page, un repère « DEV » près du nom et dans À propos, affiché si `NIDOBYTE_BRANCH` vaut `dev`. L'image est la même sur les deux branches.
@@ -87,10 +104,12 @@ Dans le dépôt de l'app, un nouveau numéro de version sur `dev` déclenche la 
 | README du dépôt | mention « Expérimental » | mention « Bêta » | oui |
 | Dépôt de l'app et ses versions GitHub | oui | oui | oui |
 | `docker-compose.yml` | oui | oui | oui |
-| Portainer (`portainer/templates.json`) | non | non | oui |
-| Docker Hub et sa page (`dockerhub/<identifiant>.md`) | non | non | oui |
+| Portainer (`portainer/templates.json`) | non | possible, « (bêta) » dans le titre | oui |
+| Docker Hub et sa page (`dockerhub/<identifiant>.md`) | non | possible, mention « Bêta » | oui |
 | Paquet DSM | non | non | quand il existera |
 | Site nidobyte.fr | non | à décider, avec la mention « Bêta » | oui |
+
+Sur Docker Hub, `beta` suit la dernière bêta. `latest` suit la stable, ou la bêta tant que l'app n'a pas de stable.
 
 Première publication sous GHCR : passer le paquet en **public**, sinon l'installation est refusée (erreur 401). Quand une app change de dépôt, donner au nouveau l'accès en écriture à son paquet (**Package settings > Manage Actions access**).
 
@@ -185,7 +204,8 @@ L'add-on et Docker utilisent la même image. L'app est dans Home Assistant si `S
 - Aucune référence à une installation personnelle, à une personne ou à une conversation.
 - `DOCS.md` commence par **Installer** (les trois façons), **Mettre à jour** et **Sauvegarder**.
 - README et notes courts, sans information périmée. Licence MIT ; projets repris cités avec leur licence.
-- Dépendances à version fixée, suivies par Dependabot.
+- Dépendances à version fixée, images de base comprises, suivies par Dependabot : une pull request groupée par mois vers `dev`. Ses alertes et ses correctifs de sécurité sont actifs sur chaque dépôt (**Settings > Advanced Security**) ; ces correctifs arrivent à part, sur la branche par défaut.
+- Une image repose sur un système encore suivi par son éditeur.
 - Avant toute poussée : syntaxe et tests complets. Avant toute publication, GitHub installe et démarre les trois formes ; celle du serveur est essayée sous Linux et Windows. Elle l'est aussi sous macOS, sans que la publication attende le résultat : les machines macOS de GitHub manquent souvent. Un échec sous macOS est corrigé dans la version suivante.
 - Journaux sur la sortie standard, niveau réglable (`log_level`), version affichée au démarrage.
 - `HEALTHCHECK` dans l'image.
@@ -201,5 +221,5 @@ L'add-on et Docker utilisent la même image. L'app est dans Home Assistant si `S
 - [ ] En-tête conforme au §10
 - [ ] Workflows du modèle : essais des trois formes, publication depuis `dev`
 - [ ] Paquet GHCR public, installation essayée
-- [ ] Passage en bêta sur `main` : accord du mainteneur, usage réel, ligne retirée de `dev-only.txt`, « Bêta » dans le README
-- [ ] Passage en stable : `stage: experimental` retiré, Portainer, Docker Hub et site
+- [ ] Passage en bêta sur `main` : accord du mainteneur, usage réel, ligne retirée de `dev-only.txt`, « (bêta) » dans le nom et « Bêta » dans le README
+- [ ] Passage en stable, `1.0.0` : une semaine sans incident, « (bêta) » et `stage: experimental` retirés, Portainer, Docker Hub et site

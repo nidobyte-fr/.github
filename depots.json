@@ -1,6 +1,6 @@
 {
  "hassio-addons": {
-  "description": "Add-ons Home Assistant : serveur OCPP pour borne de recharge, passerelle MCP pour Claude et ChatGPT, et autres apps à héberger chez soi.",
+  "description": "Catalogue d'add-ons Home Assistant de Nidobyte : borne de recharge OCPP, passerelle MCP, agenda Brightspace D2L, suivi de recherche d'emploi, replays TV, fêtes.",
   "homepage": "https://nidobyte.fr",
   "topics": ["home-assistant", "home-assistant-addons", "self-hosted", "ocpp", "ev-charging", "mcp", "docker"],
   "readme": ["https://nidobyte.fr/projets/ocpp-server.html", "https://nidobyte.fr/projets/mcp-gateway.html"]
@@ -18,19 +18,19 @@
   "readme": ["https://nidobyte.fr/projets/ocpp-server.html"]
  },
  "Brightspace_agenda": {
-  "description": "Devoirs, sessions live et ateliers de Brightspace by D2L dans un seul tableau de bord, avec rappels. En ligne ou à héberger chez soi.",
+  "description": "Agenda pour Brightspace by D2L : cours, sessions live, ateliers et devoirs dans un seul tableau de bord, avec rappels. En ligne ou à héberger chez soi.",
   "homepage": "https://brightspace-agenda.nidobyte.fr/",
   "topics": ["brightspace", "d2l", "homework", "calendar", "pwa", "self-hosted"],
   "readme": ["https://nidobyte.fr/projets/brightspace-agenda.html"]
  },
  "Brightspace_agenda_HACS": {
-  "description": "Intégration Home Assistant (HACS) pour Brightspace Agenda : capteurs et carte des prochains devoirs et sessions.",
+  "description": "Intégration Home Assistant (HACS) pour Brightspace Agenda : votre agenda Brightspace D2L en capteurs et en carte.",
   "homepage": "https://nidobyte.fr/projets/brightspace-agenda.html",
   "topics": ["home-assistant", "hacs", "hacs-integration", "brightspace"],
   "readme": ["https://nidobyte.fr/projets/brightspace-agenda.html"]
  },
  "Brightspace_agenda.APK": {
-  "description": "Application Android de Brightspace Agenda : rappels application fermée et widgets.",
+  "description": "Application Android de Brightspace Agenda, l'agenda pour Brightspace by D2L : rappels application fermée et widgets.",
   "homepage": "https://nidobyte.fr/projets/brightspace-agenda-android.html",
   "topics": ["android", "capacitor", "brightspace"],
   "readme": []
@@ -42,7 +42,7 @@
   "readme": ["https://nidobyte.fr/projets/nidoparty.html"]
  },
  "nidojob": {
-  "description": "Rassemble les offres d'emploi des pages d'entreprises et des sites d'emploi, triées par vos filtres. À héberger chez soi.",
+  "description": "Outil de suivi de recherche d'emploi : offres des entreprises et des sites d'emploi réunies et filtrées, candidatures, étapes et échéances. À héberger chez soi.",
   "homepage": "https://nidobyte.fr",
   "topics": ["self-hosted", "job-search", "home-assistant-addons", "docker"],
   "readme": []

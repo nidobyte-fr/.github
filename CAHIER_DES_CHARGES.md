@@ -58,7 +58,7 @@ Fichiers obligatoires :
 
 ## 4. Branches et publication
 
-`main` rend publiques les versions stables et bêta ; `dev` sert au développement et aux tests. Tous les dépôts ont ces deux branches, sauf `.github` et `mcp-bundles` : leurs changements vont directement sur `main`, par pull request.
+`main` rend publiques les versions stables et bêta. Une même app peut y avoir deux versions à la fois, une stable et une bêta plus récente. `dev` sert au développement et aux tests. Tous les dépôts ont ces deux branches, sauf `.github`, dont les changements vont directement sur `main`, par pull request. Dans `mcp-bundles`, `dev` ne publie rien : les versions sortent de `main`.
 
 Ces branches sont protégées par des règles GitHub actives (**Settings > Rules > Rulesets**), sur chaque dépôt :
 

@@ -1,6 +1,6 @@
 {
  "hassio-addons": {
-  "description": "Catalogue d'add-ons Home Assistant de Nidobyte : borne de recharge OCPP, passerelle MCP, agenda Brightspace D2L, suivi de recherche d'emploi, replays TV, fêtes.",
+  "description": "Catalogue d'add-ons Home Assistant de Nidobyte : borne de recharge OCPP, passerelle MCP, agenda Brightspace D2L, suivi de recherche d'emploi, replays TV, gestion d'événements et de fêtes.",
   "homepage": "https://nidobyte.fr",
   "topics": ["home-assistant", "home-assistant-addons", "self-hosted", "ocpp", "ev-charging", "mcp", "docker"],
   "readme": ["https://nidobyte.fr/projets/ocpp-server.html", "https://nidobyte.fr/projets/mcp-gateway.html"]
@@ -36,7 +36,7 @@
   "readme": []
  },
  "nidoparty": {
-  "description": "Organise une fête : invités, invitations, réponses, sondages, budget et partage des frais. À héberger chez soi.",
+  "description": "Gestion d'événements et de fêtes : invités, invitations, réponses, sondages, budget et partage des frais. À héberger chez soi.",
   "homepage": "https://nidobyte.fr/projets/nidoparty.html",
   "topics": ["self-hosted", "party", "rsvp", "home-assistant-addons", "docker"],
   "readme": ["https://nidobyte.fr/projets/nidoparty.html"]

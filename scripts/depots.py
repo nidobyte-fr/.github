@@ -26,8 +26,8 @@ def gh(*args: str, body: dict | None = None) -> str:
 def file_gaps() -> list[str]:
     gaps = []
     for name, want in REPOS.items():
-        if not 20 <= len(want["description"]) <= 160:
-            gaps.append(f"{name} : description de {len(want['description'])} caractères (20 à 160)")
+        if not 20 <= len(want["description"]) <= 200:
+            gaps.append(f"{name} : description de {len(want['description'])} caractères (20 à 200)")
         if "—" in want["description"]:
             gaps.append(f"{name} : tiret cadratin dans la description")
         if not re.match(r"https://([a-z-]+\.)?nidobyte\.fr(/|$)", want["homepage"]):

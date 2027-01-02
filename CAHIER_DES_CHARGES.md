@@ -204,7 +204,9 @@ L'add-on et Docker utilisent la même image. L'app est dans Home Assistant si `S
 - Aucune référence à une installation personnelle, à une personne ou à une conversation.
 - `DOCS.md` commence par **Installer** (les trois façons), **Mettre à jour** et **Sauvegarder**.
 - README et notes courts, sans information périmée. Licence MIT ; projets repris cités avec leur licence.
-- Dépendances à version fixée, images de base comprises, suivies par Dependabot : une pull request groupée par mois vers `dev`. Ses alertes et ses correctifs de sécurité sont actifs sur chaque dépôt (**Settings > Advanced Security**) ; ces correctifs arrivent à part, sur la branche par défaut.
+- Dépendances à version fixée, images de base comprises, suivies par Dependabot : une pull request groupée par mois vers `dev`. Ses alertes et ses correctifs de sécurité sont actifs sur chaque dépôt (**Settings > Advanced Security**) ; ces correctifs arrivent à part, sur la branche par défaut. Une pull request de sécurité de Dependabot sert d'alerte, elle n'est jamais fusionnée seule. La gravité décide du délai (§3) :
+  - **élevée ou critique, et l'app livrée est touchée** : tout de suite, sur `dev` et `main`, dans l'ordre le plus rapide (§4) ;
+  - **tout le reste** : avec la montée groupée du mois, sur `dev` et `main` aussi.
 - Une image repose sur un système encore suivi par son éditeur.
 - Avant toute poussée : syntaxe et tests complets. Avant toute publication, GitHub installe et démarre les trois formes ; celle du serveur est essayée sous Linux et Windows. Elle l'est aussi sous macOS, sans que la publication attende le résultat : les machines macOS de GitHub manquent souvent. Un échec sous macOS est corrigé dans la version suivante.
 - Journaux sur la sortie standard, niveau réglable (`log_level`), version affichée au démarrage.

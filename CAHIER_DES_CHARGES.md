@@ -111,6 +111,14 @@ Dans le dépôt de l'app, un nouveau numéro de version sur `dev` déclenche la 
 
 Sur Docker Hub, `beta` suit la dernière bêta. `latest` suit la stable, ou la bêta tant que l'app n'a pas de stable.
 
+**Être trouvé.** Une page ou un dépôt que rien ne décrit et vers lequel rien ne mène n'est pas trouvé.
+
+- Chaque dépôt public a une description, un site et des sujets, écrits dans [depots.json](depots.json). On modifie ce fichier, jamais la page du dépôt ; un contrôle hebdomadaire signale tout écart.
+- Le README d'une app présente sur nidobyte.fr renvoie à sa page, dès les premières lignes. Une page publique de l'app (version en ligne, démo) y renvoie aussi.
+- La description et le titre d'une page disent à quoi sert l'app, avec les mots que son public emploie. Ils ne promettent rien que l'app ne fasse pas.
+- Ces textes ne changent que si l'app change, ou si les statistiques de recherche montrent qu'ils sont mal compris.
+- Les titres et les adresses du site suivent les règles du dépôt du site, vérifiées à chaque pull request.
+
 Première publication sous GHCR : passer le paquet en **public**, sinon l'installation est refusée (erreur 401). Quand une app change de dépôt, donner au nouveau l'accès en écriture à son paquet (**Package settings > Manage Actions access**).
 
 ## 6. Trois installations, un seul code
@@ -216,6 +224,7 @@ L'add-on et Docker utilisent la même image. L'app est dans Home Assistant si `S
 
 - [ ] Nom et identifiant validés par le mainteneur
 - [ ] Dépôt de l'app créé, fichiers du §2, version `0.1.0`
+- [ ] Dépôt ajouté à `depots.json` (§5)
 - [ ] Branches protégées (§4) et signalement privé des failles activé (§8)
 - [ ] Fiche dans `hassio-addons`, `stage: experimental`, ligne dans `dev-only.txt`
 - [ ] Trois installations essayées : add-on (ingress, puis port et mot de passe), Docker, serveur

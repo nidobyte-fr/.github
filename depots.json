@@ -1,0 +1,62 @@
+{
+ "hassio-addons": {
+  "description": "Catalogue d'add-ons Home Assistant de Nidobyte : borne de recharge OCPP, passerelle MCP, agenda Brightspace D2L, suivi de recherche d'emploi, replays TV, gestion d'événements et de fêtes.",
+  "homepage": "https://nidobyte.fr",
+  "topics": ["home-assistant", "home-assistant-addons", "self-hosted", "ocpp", "ev-charging", "mcp", "docker"],
+  "readme": ["https://nidobyte.fr/projets/ocpp-server.html", "https://nidobyte.fr/projets/mcp-gateway.html"]
+ },
+ "mcp-bundles": {
+  "description": "MCP servers for Freebox, Synology, TP-Link Omada and OVHcloud, packaged as MCP Bundles (.mcpb). Read-only by default.",
+  "homepage": "https://nidobyte.fr/projets/mcp-bundles.html",
+  "topics": ["mcp", "mcp-server", "mcpb", "claude", "freebox", "synology", "omada", "ovhcloud"],
+  "readme": ["https://nidobyte.fr/projets/mcp-bundles.html"]
+ },
+ "OCPP-Server-HACS": {
+  "description": "Cartes Home Assistant (HACS) pour OCPP Backoffice Server : borne de recharge et véhicule dans vos tableaux de bord.",
+  "homepage": "https://nidobyte.fr/projets/ocpp-server.html",
+  "topics": ["home-assistant", "hacs", "lovelace-custom-card", "ocpp", "ev-charging"],
+  "readme": ["https://nidobyte.fr/projets/ocpp-server.html"]
+ },
+ "Brightspace_agenda": {
+  "description": "Agenda pour Brightspace by D2L : cours, sessions live, ateliers et devoirs dans un seul tableau de bord, avec rappels. En ligne ou à héberger chez soi.",
+  "homepage": "https://brightspace-agenda.nidobyte.fr/",
+  "topics": ["brightspace", "d2l", "homework", "calendar", "pwa", "self-hosted"],
+  "readme": ["https://nidobyte.fr/projets/brightspace-agenda.html"]
+ },
+ "Brightspace_agenda_HACS": {
+  "description": "Intégration Home Assistant (HACS) pour Brightspace Agenda : votre agenda Brightspace D2L en capteurs et en carte.",
+  "homepage": "https://nidobyte.fr/projets/brightspace-agenda.html",
+  "topics": ["home-assistant", "hacs", "hacs-integration", "brightspace"],
+  "readme": ["https://nidobyte.fr/projets/brightspace-agenda.html"]
+ },
+ "Brightspace_agenda.APK": {
+  "description": "Application Android de Brightspace Agenda, l'agenda pour Brightspace by D2L : rappels application fermée et widgets.",
+  "homepage": "https://nidobyte.fr/projets/brightspace-agenda-android.html",
+  "topics": ["android", "capacitor", "brightspace"],
+  "readme": []
+ },
+ "nidoparty": {
+  "description": "Gestion d'événements et de fêtes : invités, invitations, réponses, sondages, budget et partage des frais. À héberger chez soi.",
+  "homepage": "https://nidobyte.fr/projets/nidoparty.html",
+  "topics": ["self-hosted", "party", "rsvp", "home-assistant-addons", "docker"],
+  "readme": ["https://nidobyte.fr/projets/nidoparty.html"]
+ },
+ "nidojob": {
+  "description": "Outil de suivi de recherche d'emploi : offres des entreprises et des sites d'emploi réunies et filtrées, candidatures, étapes et échéances. À héberger chez soi.",
+  "homepage": "https://nidobyte.fr",
+  "topics": ["self-hosted", "job-search", "home-assistant-addons", "docker"],
+  "readme": []
+ },
+ "nidoreplay": {
+  "description": "Replays de France TV et d'Arte et programme TV de la TNT, avec téléchargement automatique pour Plex, Emby ou Jellyfin.",
+  "homepage": "https://nidobyte.fr",
+  "topics": ["self-hosted", "replay", "france-tv", "arte", "home-assistant-addons", "docker"],
+  "readme": []
+ },
+ ".github": {
+  "description": "Règles communes et page d'accueil de Nidobyte.",
+  "homepage": "https://nidobyte.fr",
+  "topics": [],
+  "readme": []
+ }
+}
